@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Апсайклинг: Ескі киімдерге екінші өмір — Нұрбекқызы Медина</title>
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #40916c;
+            --primary-bg: #d8f3dc;
+            --accent: #e76f51;
+            --accent-bg: #ffedd8;
+            --denim: #3d5a80;
+            --denim-light: #98c1d9;
+            --bg: #fdfcf8;
+            --card: #ffffff;
+            --text: #2b2d42;
+            --text-muted: #5c677d;
+            --border: #e2e8f0;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Навигация */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 20px;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        /* Басты бөлім (Hero) */
+        .hero {
+            background: linear-gradient(135deg, #d8f3dc 0%, #f1faee 50%, #e0fbfc 100%);
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            color: #1b4332;
+            max-width: 800px;
+            margin: 0 auto 14px;
+            line-height: 1.25;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 24px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .author-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 10px 22px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            font-weight: 700;
+            color: var(--denim);
+        }
+
+        /* Жалпы контейнер */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-title h2 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* Зерттеу жолы (Pipeline) */
+        .pipeline {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--card);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--primary-light);
+            margin-bottom: 30px;
+        }
+
+        .step-pill {
+            background: var(--primary-bg);
+            color: #1b4332;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .step-pill:hover {
+            transform: translateY(-3px);
+        }
+
+        .arrow {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Карточкалар торы */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent-bg);
+            color: #9c3d24;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        /* Кесте стилі */
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        /* Тәжірибе симуляторы */
+        .lab-box {
+            background: linear-gradient(180deg, #ffffff 0%, #f0f7f4 100%);
+            border: 2px solid var(--primary-light);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .fabric-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .lab-stage {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .fabric-visual {
+            width: 220px;
+            height: 90px;
+            margin: 16px auto;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.05rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+        }
+
+        .stretched {
+            transform: scaleX(1.22) scaleY(0.82);
+            border-radius: 24px;
+        }
+
+        /* Бұйымдар галереясы (Tabs) */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .project-detail {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .project-detail.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .steps-list {
+            margin: 16px 0;
+            padding-left: 20px;
+        }
+
+        .steps-list li {
+            margin-bottom: 8px;
+        }
+
+        .mistake-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffb703;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 18px;
+        }
+
+        /* Апсайклинг кеңесші */
+        .advisor-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .advisor-result {
+            background: var(--primary-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            display: none;
+        }
+
+        /* Қорытынды */
+        .quote-card {
+            background: var(--denim);
+            color: white;
+            padding: 32px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .quote-card blockquote {
+            font-size: 1.25rem;
+            font-style: italic;
+            margin-bottom: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            background: #1b4332;
+            color: #d8f3dc;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.65rem; }
+            .arrow { transform: rotate(90deg); width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">♻️ Апсайклинг Жобасы</div>
+            <nav class="nav-links">
+                <a href="#theory">Апсайклинг деген не?</a>
+                <a href="#experiment">Тәжірибе №1</a>
+                <a href="#projects">Менің бұйымдарым</a>
+                <a href="#advisor">Кеңесші</a>
+                <a href="#conclusion">Қорытынды</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-badge">Ғылыми-зерттеу жұмысы</div>
+        <h1>Ескі киімдерден пайдалы бұйым жасау: апсайклинг мүмкіндігін зерттеу</h1>
+        <p>«Ескі киімдердің матасын зерттеп, оның қасиетіне қарай пайдалы әрі сәнді жаңа бұйым жасауға бола ма?»</p>
+        <div class="author-box">
+            👩‍🎨 Автор: Нұрбекқызы Медина
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Зерттеу жолы -->
+        <section id="theory">
+            <div class="section-title">
+                <h2>Менің зерттеу жолым</h2>
+                <p>Қажетсіз киімді тастамай, оған «екінші өмір» сыйлау кезеңдері</p>
+            </div>
+
+            <div class="pipeline">
+                <div class="step-pill">1. 👕 Ескі зат</div>
+                <div class="arrow">➔</div>
+                <div class="step-pill">2. 🔍 Зерттеу</div>
+                <div class="arrow">➔</div>
+                <div class="step-pill">3. 💡 Идея (Эскиз)</div>
+                <div class="arrow">➔</div>
+                <div class="step-pill">4. ✂️ Өзгерту</div>
+                <div class="arrow">➔</div>
+                <div class="step-pill">5. 👜 Жаңа бұйым</div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>♻️ Апсайклинг деген не?</h3>
+                    <p><strong>Апсайклинг (ағылш. upcycling)</strong> — бұрын қолданылған заттарды қоқысқа тастамай, олардың сыртқы түрі мен қызметін өзгертіп, жаңа пайдалы бұйым жасау тәсілі.</p>
+                    <span class="tag">Затқа екінші өмір беру</span>
+                </div>
+                <div class="card">
+                    <h3>🌱 Табиғатты қорғау</h3>
+                    <p>Жаңа киім тігуге көп су, мата және энергия жұмсалады. Ескі киімді қайта пайдалану тұрмыстық қоқыс көлемін азайтып, табиғи ресурстарды үнемдейді.</p>
+                    <span class="tag">Эко-мәдениет</span>
+                </div>
+                <div class="card">
+                    <h3>🎨 Шығармашылық пен үнем</h3>
+                    <p>Өз қиялыңмен сәндік элементтер (шілтер, ою, түйме, моншақ) қосу арқылы дүкенде жоқ бірегей зат жасауға және отбасы бюджетін үнемдеуге болады.</p>
+                    <span class="tag">Дизайнерлік қадам</span>
+                </div>
+            </div>
+
+            <h3 style="margin: 34px 0 16px; color: var(--primary);">Кесте №1. Апсайклингтің негізгі 6 ерекшелігі</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Ерекшелігі</th>
+                            <th>Қысқаша түсіндірме</th>
+                            <th>Мысал</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>Қайта пайдалану</strong></td>
+                            <td>Ескі немесе қажетсіз затты қолдану</td>
+                            <td>Ескі жейдені жаңа киімге айналдыру</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>Шығармашылық</strong></td>
+                            <td>Затқа жаңа пішін мен сәндік элемент қосу</td>
+                            <td>Киімге өрнек, қалта немесе таспа қосу</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Үнемділік</strong></td>
+                            <td>Жаңа зат сатып алуды азайту</td>
+                            <td>Ескі джинсыны сөмке жасауға пайдалану</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>Табиғатты қорғау</strong></td>
+                            <td>Қоқыс көлемін азайтуға көмектесу</td>
+                            <td>Киімді қоқысқа тастамай қайта қолдану</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>Екінші өмір беру</strong></td>
+                            <td>Ескі заттың қызметін жаңарту</td>
+                            <td>Ескі шалбардан белдемше жасау</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><strong>Жеке дизайн</strong></td>
+                            <td>Бұйымды өз қалауы бойынша безендіру</td>
+                            <td>Киімнің түсін, пішінін және әшекейін таңдау</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Тәжірибе №1 -->
+        <section id="experiment">
+            <div class="section-title">
+                <h2>Тәжірибе №1: Матаның беріктігін сынау</h2>
+                <p>Негізгі қағида: <strong>Матаның қасиеті ➔ бұйымның түрін таңдауға әсер етеді</strong></p>
+            </div>
+
+            <div class="lab-box">
+                <p><strong>Тәжірибе шарты:</strong> Әр мата қиындысына бірдей пенал салып, олардың жеңіл жүктемеге төзімділігін бақылаймыз. Төмендегі маталардың бірін таңдап, <em>«Пенал салып тексеру»</em> батырмасын басыңыз:</p>
+
+                <div class="fabric-buttons">
+                    <button class="btn btn-outline active" onclick="selectFabric('jeans', this)">👖 Джинсы матасы</button>
+                    <button class="btn btn-outline" onclick="selectFabric('shirt', this)">👔 Әкемнің жейдесі</button>
+                    <button class="btn btn-outline" onclick="selectFabric('scraps', this)">🧵 Мата қиындылары</button>
+                    <button class="btn btn-outline" onclick="selectFabric('jacket', this)">🧥 Джинсы күртеше</button>
+                </div>
+
+                <div class="lab-stage">
+                    <div id="fabricName" style="font-weight: 800; font-size: 1.15rem; color: var(--denim);">Джинсы матасы (Берік, қалың)</div>
+                    <div id="fabricVisual" class="fabric-visual" style="background: #3d5a80;">ДЖИНСЫ ҮЛГІСІ</div>
+                    <button class="btn" onclick="testFabric()">⚖️ Пенал салып тексеру</button>
+                    <p id="testResult" style="margin-top: 16px; font-weight: 700; color: var(--primary); font-size: 1.05rem;">
+                        Нәтижесін көру үшін батырманы басыңыз.
+                    </p>
+                </div>
+
+                <p style="margin-top: 16px; font-size: 0.9rem; color: var(--text-muted);">
+                    ⚠️ <strong>Қауіпсіздік ережесі:</strong> Матаны сынау кезінде ауыр заттарды қолдануға болмайды. Зерттеуге қауіпсіз бақылау жеткілікті.
+                </p>
+            </div>
+        </section>
+
+        <!-- Мединаның авторлық бұйымдары -->
+        <section id="projects">
+            <div class="section-title">
+                <h2>Зерттеу барысында жасалған бұйымдар</h2>
+                <p>Әр бұйымның жасалу қадамдары мен практикалық тәжірибе нәтижелері</p>
+            </div>
+
+            <div class="tabs">
+                <button class="btn btn-outline active" onclick="showProject('bag', this)">👜 1. Джинсы сөмке</button>
+                <button class="btn btn-outline" onclick="showProject('skirt', this)">👗 2. Шашақты белдемше</button>
+                <button class="btn btn-outline" onclick="showProject('oyu', this)">🇰🇿 3. Оюлы ақ футболка</button>
+                <button class="btn btn-outline" onclick="showProject('lace', this)">🎀 4. Шілтерлі және көбелекті футболка</button>
+            </div>
+
+            <!-- 1. Джинсы сөмке -->
+            <div id="proj-bag" class="project-detail active card">
+                <h3>👜 Ескі джинсы шалбар мен күртешеден тігілген сөмке</h3>
+                <p><strong>Мата таңдау себебі:</strong> Тәжірибе №1 нәтижесінде джинсы матасы созылмайтыны және пішінін жақсы сақтайтыны дәлелденді. Сондықтан сөмкеге дәл осы материал таңдалды.</p>
+                <ol class="steps-list">
+                    <li>Сөмкенің эскизі қағазға сызылды.</li>
+                    <li>Джинсы шалбар мен күртешеден қажетті бөліктер өлшеніп, қиып алынды.</li>
+                    <li>Бөлшектер ине-жіп және тігін машинасымен біріктіріліп тігілді.</li>
+                    <li>Сәндеу үшін түрлі-түсті жүрекше жапсырмалар үтікпен басылды.</li>
+                </ol>
+
+                <div class="mistake-box">
+                    <strong>🔧 Қатені анықтау және түзету тәжірибесі (Тәжірибе №2):</strong><br>
+                    Алғашқыда сөмкенің тұтқасы <strong>60 см</strong> болып өлшеніп, ұстағанда тым ұзын болып шықты. Қатені дер кезінде байқап, тұтқаны <strong>40 см</strong>-ге дейін қысқарттым. Тексеру кезінде сөмкеге дәптер мен пенал еркін сыйды және ұстауға өте ыңғайлы болды!
+                </div>
+            </div>
+
+            <!-- 2. Шашақты белдемше -->
+            <div id="proj-skirt" class="project-detail card">
+                <h3>👗 Тізесі жыртылған джинсыдан жасалған шашақты белдемше</h3>
+                <p><strong>Идеяның шығуы:</strong> Ойын алаңында құлап, сүйікті джинсы шалбарымның тізесін жыртып алдым. Оны лақтыруға қимай, анаммен ақылдаса отырып белдемше эскизін жасадым.</p>
+                <ol class="steps-list">
+                    <li>Қалаған ұзындық белгіленіп, джинсының балақтары қиып алынды.</li>
+                    <li>Қиылған балақтардың ішкі тігістері сөгіліп, мата жазылды.</li>
+                    <li>Шалбардың жоғарғы бөлігіне балақ маталары кең етек ретінде біріктіріліп тігілді.</li>
+                    <li>Төменгі жиегінен 1–2 см жоғары тігіс жүргізіліп, көлденең жіптері суырылып, сәнді шашақтар жасалды.</li>
+                </ol>
+            </div>
+
+            <!-- 3. Оюлы ақ футболка -->
+            <div id="proj-oyu" class="project-detail card">
+                <h3>🇰🇿 Дақ тиген ақ футболканы ұлттық оюмен жаңарту</h3>
+                <p><strong>Идеяның шығуы:</strong> Ақ футболкама кетпейтін дақ тиіп қалды. Оны тастамай, мата қиындыларынан қазақтың ұлттық ою-өрнектерін қиып жапсыру арқылы дақты жасырдым.</p>
+                <ol class="steps-list">
+                    <li>Қалдық қызыл және көк джинсы мата қиындылары жиналды.</li>
+                    <li>Қағазға ұлттық ою-өрнек үлгілері сызылып, қиылды.</li>
+                    <li>Үлгі бойынша маталардан оюлар мұқият қиып алынды.</li>
+                    <li>Дақ түскен тұстарды жауып тұратындай етіп орналастырып, қолмен және тігін машинасымен мықтап тігілді.</li>
+                </ol>
+            </div>
+
+            <!-- 4. Шілтерлі және көбелекті футболка -->
+            <div id="proj-lace" class="project-detail card">
+                <h3>🎀 Қысқарған қызыл және қара футболкаларды сәндеу</h3>
+                <div class="grid-2" style="margin-top: 12px;">
+                    <div style="background: #fff5f5; padding: 16px; border-radius: 12px;">
+                        <h4 style="color: #c92a2a; margin-bottom: 8px;">1. Қызыл шілтерлі футболка</h4>
+                        <p>Қысқарып қалған қызыл футболканың етегі мен жеңі өлшеніп, сәйкес қызыл шілтер (кружева) тігілді, алдыңғы бөлігіне ою жапсырма басылды.</p>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 16px; border-radius: 12px;">
+                        <h4 style="color: #212529; margin-bottom: 8px;">2. Атлас көбелекті қара футболка</h4>
+                        <p>Қара атлас ленталар қиылып, ортасынан бүктеліп тігілді. Әр көбелектің ортасына сәндік моншақ бекітіліп, қара футболкаға тігілді.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Интерактивті кеңесші -->
+        <section id="advisor">
+            <div class="section-title">
+                <h2>Интерактивті Апсайклинг-Кеңесші</h2>
+                <p>Үйдегі ескі киіміңізді таңдаңыз, Мединаның зерттеуі бойынша не жасауға болатынын көріңіз</p>
+            </div>
+
+            <div class="card">
+                <div class="advisor-form">
+                    <div>
+                        <label style="font-weight: 700; display: block; margin-bottom: 6px;">Ескі киім түрі:</label>
+                        <select id="clothType">
+                            <option value="jeans">Ескі джинсы шалбар / күртеше</option>
+                            <option value="tshirt_stain">Дақ тиген футболка</option>
+                            <option value="tshirt_short">Қысқарып қалған футболка</option>
+                            <option value="shirt">Ескі жейде</option>
+                            <option value="scraps">Ұсақ мата қиындылары</option>
+                            <option value="socks">Сыңары жоқ ескі шұлықтар</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button class="btn" style="width: 100%;" onclick="getAdvice()">💡 Идея алу</button>
+                    </div>
+                </div>
+
+                <div id="advisorResult" class="advisor-result"></div>
+            </div>
+        </section>
+
+        <!-- Қорытынды -->
+        <section id="conclusion">
+            <div class="quote-card">
+                <blockquote>
+                    «Бұл тәжірибе — менің алғашқы зерттеу жұмысым. Мен болашақта дизайнер болғым келеді. Зерттеу барысында мен бақылауды, салыстыруды, өлшеуді және өз қателігімді түзетуді үйрендім.»
+                </blockquote>
+                <div style="font-weight: 700; color: #98c1d9;">— Нұрбекқызы Медина, зерттеу жұмысының авторы</div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        «Ескі киімдерден пайдалы бұйым жасау: апсайклинг мүмкіндігін зерттеу» • Нұрбекқызы Медина
+    </footer>
+
+    <script>
+        // Тәжірибе №1 деректері
+        const fabrics = {
+            jeans: {
+                name: "Джинсы матасы (Берік, қалың)",
+                label: "ДЖИНСЫ ҮЛГІСІ",
+                color: "#3d5a80",
+                stretches: false,
+                result: "✅ Өзгермеді! Мата созылмай, пішінін жақсы сақтады. Сөмке мен белдемше жасауға өте қолайлы."
+            },
+            shirt: {
+                name: "Әкемнің жейдесі (Жұқа, жұмсақ)",
+                label: "ЖЕЙДЕ МАТАСЫ",
+                color: "#6c757d",
+                stretches: true,
+                result: "⚠️ Аздап созылды. Ауыр заттар салатын сөмкеге жарамайды, бірақ алжапқыш немесе жеңіл бұйым жасауға болады."
+            },
+            scraps: {
+                name: "Мата қиындылары (Жұқа)",
+                label: "МАТА ҚИЫНДЫСЫ",
+                color: "#e76f51",
+                stretches: true,
+                result: "⚠️ Созылды. Негізгі сөмкеге жарамайды, бірақ ою-өрнек жапсырмалары мен шаш аксессуарларын жасауға таптырмас материал!"
+            },
+            jacket: {
+                name: "Джинсы күртеше (Берік, қалың)",
+                label: "ДЖИНСЫ КҮРТЕШЕ",
+                color: "#2b4162",
+                stretches: false,
+                result: "✅ Өзгермеді! Қалың әрі төзімді болғандықтан сөмке бөлшектерін құрастыруға өте тиімді."
+            }
+        };
+
+        let currentFabric = 'jeans';
+
+        function selectFabric(key, btn) {
+            currentFabric = key;
+            document.querySelectorAll('.fabric-buttons .btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const f = fabrics[key];
+            document.getElementById('fabricName').textContent = f.name;
+            const visual = document.getElementById('fabricVisual');
+            visual.textContent = f.label;
+            visual.style.background = f.color;
+            visual.classList.remove('stretched');
+            document.getElementById('testResult').textContent = "Нәтижесін көру үшін «Пенал салып тексеру» батырмасын басыңыз.";
+        }
+
+        function testFabric() {
+            const f = fabrics[currentFabric];
+            const visual = document.getElementById('fabricVisual');
+            visual.classList.remove('stretched');
+            void visual.offsetWidth; // Анимацияны қайта қосу
+            if (f.stretches) {
+                visual.classList.add('stretched');
+            }
+            document.getElementById('testResult').textContent = f.result;
+        }
+
+        // Бұйымдар бөлімін ауыстыру
+        function showProject(id, btn) {
+            document.querySelectorAll('.tabs .btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.project-detail').forEach(el => el.classList.remove('active'));
+            document.getElementById('proj-' + id).classList.add('active');
+        }
+
+        // Кеңесші логикасы
+        const adviceData = {
+            jeans: "<strong>Ұсыныс:</strong> Берік сөмке немесе шашақты джинсы белдемше жасаңыз. <br><strong>Кеңес:</strong> Тұтқасын өлшегенде тым ұзын қылмай (шамамен 40 см), өлшемді екі рет тексеріңіз!",
+            tshirt_stain: "<strong>Ұсыныс:</strong> Дақ тиген жерді жасыру үшін түрлі-түсті мата қиындыларынан қазақтың ұлттық ою-өрнектерін қиып, тігіп шығыңыз.",
+            tshirt_short: "<strong>Ұсыныс:</strong> Етегі мен жеңіне әдемі шілтер (кружева) жалғап тігіңіз немесе атлас лентадан моншақты көбелектер жасап сәндеңіз.",
+            shirt: "<strong>Ұсыныс:</strong> Жұмсақ жейде матасынан асүйге арналған әдемі алжапқыш немесе жеңіл эко-сөмке тігуге болады.",
+            scraps: "<strong>Ұсыныс:</strong> Ұсақ маталарды тастамаңыз! Олардан киімге арналған сәндік гүлдер, жапсырмалар және шашқа тағатын аксессуарлар жасауға болады.",
+            socks: "<strong>Зерттеу қорытындысы:</strong> Егер шұлықтар өте ескі болса және сыңары болмаса, оларды негізгі киім немесе сөмке жасауға қолданбаған дұрыс."
+        };
+
+        function getAdvice() {
+            const val = document.getElementById('clothType').value;
+            const resBox = document.getElementById('advisorResult');
+            resBox.innerHTML = adviceData[val];
+            resBox.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
